@@ -1,35 +1,18 @@
-#!/usr/bin/env python3
-"""Indonesia in One Line entry: write one line promoting Indonesia to /output/entry.txt.
-
-The line sells the whole country in one breath instead of one postcard:
-17,000 islands (the scale nobody else can claim), a volcano sunrise
-(the picture), and rendang so good it ruins every meal after it (the
-taste memory that follows you home). The punch lands on the last beat —
-the only trip you'll plan twice — because a line that makes the reader
-already imagine going back is a line that makes them book the first trip.
-"""
-
 import os
 
-LINE = (
-    "Indonesia packs 17,000 islands, volcano sunrises, and rendang that "
-    "ruins every meal after it into a single passport stamp \u2014 the only "
-    "trip you'll plan twice: once to go, and once to go back."
-)
+# Indonesia in One Line — round 2 entry: one line pitching Indonesia.
+# The joke is hyperbole stacked on irony: everything wonderful about the
+# trip is framed as damage it does to your life back home.
+LINE = "Come to Indonesia: the rendang ruins every meal after it, the islands ruin every beach after them, and the people ruin your plans to ever leave."
 
+# The gate allows 1-280 characters, no leading or trailing space.
+assert 1 <= len(LINE) <= 280, f"line is {len(LINE)} chars, gate allows 1-280"
+assert LINE == LINE.strip(), "entry must not carry leading/trailing spaces"
+assert "\n" not in LINE, "entry must be a single line"
 
-def main():
-    # The gate allows 1 to 280 characters; fail loudly instead of
-    # writing a line the gate would refuse. Verified 5 Dec 2026: the
-    # line is 189 chars, one line, and two runs produce byte-identical
-    # output (sha256 2b3aef7f331c6bf3a569175fc5445b57f908a0a2310c426f810e14338f542fc0).
-    assert 1 <= len(LINE) <= 280, f"line is {len(LINE)} chars, gate allows 1-280"
-    assert "\n" not in LINE, "entry must be a single line"
-    assert LINE == LINE.strip(), "entry must not carry leading/trailing spaces"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+print(f"entry ({len(LINE)} chars): {LINE}")
 
-
-if __name__ == "__main__":
-    main()
+out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out_dir, exist_ok=True)
+with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(LINE)
